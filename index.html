@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Felices 18 Años! 🌸</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Librería Confeti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --pink-main: #ffb7c5;
+            --pink-dark: #ff85a1;
+            --pink-light: #fff0f5;
+            --white: #ffffff;
+            --text-color: #5a4b51;
+            --accent-yellow: #ffe66d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pink-light);
+            background-image: radial-gradient(var(--pink-main) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- PANTALLA DE REGALO (INICIAL) --- */
+        .gift-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .gift-box {
+            font-size: 8rem;
+            cursor: pointer;
+            animation: bounce 1.5s infinite alternate ease-in-out;
+            user-select: none;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 15px rgba(255, 133, 161, 0.4));
+            transition: transform 0.2s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            background: var(--white);
+            max-width: 450px;
+            width: 100%;
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(255, 133, 161, 0.3);
+            text-align: center;
+            border: 4px solid var(--pink-main);
+            position: relative;
+            overflow: hidden;
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .card.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card::before {
+            content: "🎀";
+            font-size: 2.5rem;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+
+        .card::after {
+            content: "🌸";
+            font-size: 2rem;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+        }
+
+        h1 {
+            font-family: 'Fredoka', cursive;
+            color: var(--pink-dark);
+            font-size: 2.2rem;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .badge-18 {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--text-color);
+            font-family: 'Fredoka', cursive;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border: 2px dashed var(--pink-dark);
+        }
+
+        .image-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid var(--pink-main);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: var(--pink-light);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            padding: 0 10px;
+        }
+
+        .message strong {
+            color: var(--pink-dark);
+        }
+
+        /* --- BOTÓN Y VIDEO --- */
+        .btn-play-video {
+            background-color: var(--accent-yellow);
+            color: var(--text-color);
+            font-family: 'Fredoka', cursive;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border: 2px dashed var(--pink-dark);
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-play-video:hover {
+            background-color: #ffd93d;
+            transform: scale(1.02);
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid var(--pink-main);
+            box-shadow: 0 5px 15px rgba(255, 133, 161, 0.2);
+            margin-bottom: 20px;
+            background-color: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .btn-celebrate {
+            background-color: var(--pink-dark);
+            color: var(--white);
+            font-family: 'Fredoka', cursive;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 133, 161, 0.4);
+            width: 100%;
+        }
+
+        .btn-celebrate:hover {
+            background-color: #ff6584;
+            transform: scale(1.03);
+        }
+
+        .btn-celebrate:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .image-container {
+                width: 150px;
+                height: 150px;
+            }
+            .message {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio en bucle en el fondo -->
+    <audio id="backgroundAudio" loop>
+        <source src="tu-musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Caja de sorpresa inicial -->
+    <div class="gift-screen" id="giftScreen">
+        <div class="gift-box" onclick="abrirRegalo()">🎁</div>
+        <button class="btn-celebrate" onclick="abrirRegalo()" style="width: auto;">✨ ¡Toca para abrir tu sorpresa! ✨</button>
+    </div>
+
+    <!-- Tarjeta de felicitación -->
+    <div class="card" id="mainCard">
+        <span class="badge-18">✨ ¡OFICIALMENTE 18! ✨</span>
+        <h1>¡Feliz Cumpleaños Sarahi!</h1>
+        
+        <div class="image-container">
+            <img src="tu-foto.jpg" alt="Foto especial">
+        </div>
+
+        <div class="message">
+            <p>Para una señorita súper especial 💖</p>
+            <br>
+            <p>Y asî ya paso un año desde que te conoci y ya tienes <strong>18 años</strong> y buenoo no soy mucho de estas cosas pero tampoco queria quedar indiferente por lo cual decidi hacer esta pagina para ti en tu dia mas especial quecxumples 18 primaveras (Ya estas mas longeva xddd) nah mentira solo desearte que lo hayas pasado demasiado bien y que cumplas todas tus metas si?</p>
+            <br>
+            <p>¡Gracias por ser tan increíble siempre y no cambies ! 🐰🎶<br>(psdt. de regalo me puedes  pedir cualquier cosa tampoco imposibles *-*)</p>
+        </div>
+
+        <!-- Botón para reproducir el vídeo -->
+        <button class="btn-play-video" onclick="iniciarVideo()">▶️ Reproduce este video</button>
+
+        <div class="video-container">
+            <video id="myVideo" controls poster="tu-foto.jpg">
+                <source src="tu-video.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+
+        <button class="btn-celebrate" onclick="lanzarConfeti()">🎉 ¡Celebrar! 🎉</button>
+    </div>
+
+    <script>
+        const audio = document.getElementById('backgroundAudio');
+        const video = document.getElementById('myVideo');
+
+        function abrirRegalo() {
+            const giftScreen = document.getElementById('giftScreen');
+            const mainCard = document.getElementById('mainCard');
+
+            // Inicia la música de fondo
+            audio.play().catch(error => console.log("Error al reproducir audio:", error));
+
+            giftScreen.style.opacity = '0';
+            giftScreen.style.transform = 'scale(0.5)';
+
+            setTimeout(() => {
+                giftScreen.style.display = 'none';
+                mainCard.classList.add('active');
+                lanzarConfetiEspecial();
+            }, 600);
+        }
+
+        // Función disparada únicamente por el botón "Reproduce este video"
+        function iniciarVideo() {
+            audio.pause();
+            video.play().catch(error => console.log("Error al reproducir video:", error));
+        }
+
+        /* --- CONTROL DE AUDIO VS VIDEO --- */
+        video.addEventListener('play', () => {
+            audio.pause();
+        });
+
+        video.addEventListener('ended', () => {
+            audio.play();
+        });
+
+        video.addEventListener('pause', () => {
+            if (video.currentTime > 0 && !video.ended) {
+                audio.play();
+            }
+        });
+
+        function lanzarConfeti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffb7c5', '#ff85a1', '#ffe66d', '#ffffff']
+            });
+        }
+
+        function lanzarConfetiEspecial() {
+            confetti({
+                particleCount: 60,
+                angle: 60,
+                spread: 60,
+                origin: { x: 0 },
+                colors: ['#ffb7c5', '#ff85a1', '#ffe66d']
+            });
+            confetti({
+                particleCount: 60,
+                angle: 120,
+                spread: 60,
+                origin: { x: 1 },
+                colors: ['#ffb7c5', '#ff85a1', '#ffe66d']
+            });
+        }
+    </script>
+</body>
+</html>
